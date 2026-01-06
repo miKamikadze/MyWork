@@ -1,0 +1,391 @@
+@startuml
+class UserData {
+- int userId
+- String username
+- String role
++ int getUserId()
++ void setUserId(int)
++ String getUsername()
++ void setUsername(String)
++ String getRole()
++ void setRole(String)
+}
+
+
+class SupplierData {
+- int supplierId
+- String name
+- String contactInfo
++ int getSupplierId()
++ void setSupplierId(int)
++ String getName()
++ void setName(String)
++ String getContactInfo()
++ void setContactInfo(String)
+}
+
+
+class ProductData {
+- int productId
+- String name
+- String unit
++ int getProductId()
++ void setProductId(int)
++ String getName()
++ void setName(String)
++ String getUnit()
++ void setUnit(String)
+}
+
+
+class DeliveryData {
+- int deliveryId
+- int supplierId
+- Date deliveryDate
+- String status
+- String supplierName
++ int getDeliveryId()
++ void setDeliveryId(int)
++ int getSupplierId()
++ void setSupplierId(int)
++ Date getDeliveryDate()
++ void setDeliveryDate(Date)
++ String getStatus()
++ void setStatus(String)
++ String getSupplierName()
++ void setSupplierName(String)
+}
+
+
+class DeliveryProductData {
+- int deliveryId
+- int productId
+- int quantity
+- String productName
+- String unit
++ int getDeliveryId()
++ void setDeliveryId(int)
++ int getProductId()
++ void setProductId(int)
++ int getQuantity()
++ void setQuantity(int)
++ String getProductName()
++ void setProductName(String)
++ String getUnit()
++ void setUnit(String)
+}
+
+
+class DocumentData {
+- int documentId
+- int deliveryId
+- String docNumber
+- Date docDate
++ int getDocumentId()
++ void setDocumentId(int)
++ int getDeliveryId()
++ void setDeliveryId(int)
++ String getDocNumber()
++ void setDocNumber(String)
++ Date getDocDate()
++ void setDocDate(Date)
+}
+
+
+class MovementData {
+- int movementId
+- int productId
+- int userId
+- String fromLocation
+- String toLocation
+- int quantity
+- Timestamp movementDate
+- String status
+- Integer assignmentId
+- String productName
+- String userName
++ int getMovementId()
++ void setMovementId(int)
++ int getProductId()
++ void setProductId(int)
++ int getUserId()
++ void setUserId(int)
++ String getFromLocation()
++ void setFromLocation(String)
++ String getToLocation()
++ void setToLocation(String)
++ int getQuantity()
++ void setQuantity(int)
++ Timestamp getMovementDate()
++ void setMovementDate(Timestamp)
++ String getStatus()
++ void setStatus(String)
++ Integer getAssignmentId()
++ void setAssignmentId(Integer)
++ String getProductName()
++ void setProductName(String)
++ String getUserName()
++ void setUserName(String)
+}
+
+
+class ServerConfig {
+- Properties properties
+- String configFile
+- void loadConfig()
++ void saveConfig()
++ int getPort()
++ void setPort(int)
++ int getMaxClients()
++ String getDbUrl()
++ String getDbUser()
++ String getDbPassword()
++ int getDbPoolSize()
++ String getAppName()
++ String getAppVersion()
++ Properties getProperties()
++ String getProperty(String,String)
++ void setProperty(String,String)
+}
+
+
+class CommandProcessor {
+- Connection dbConnection
++ AuthResponse authenticate(AuthRequest)
++ Object processCommand(Command)
+- List<UserData> getUsers()
+- String addUser(Map<String,String>)
+- String updateUser(Map<String,String>)
+- String deleteUser(Map<String,String>)
+- List<DeliveryData> getDeliveries()
+- List<DocumentData> getDocuments(int)
+- String addDocument(Map<String,String>)
+- List<DeliveryProductData> getDeliveryProducts(int)
+- String createDelivery(Map<String,String>)
+- String addProductToDelivery(Map<String,String>)
+- String updateDeliveryStatus(Map<String,String>)
+- List<ProductData> getProducts()
+- String addProduct(Map<String,String>)
+- String deleteProduct(Map<String,String>)
+- List<SupplierData> getSuppliers()
+- List<AssignmentData> getAssignments()
+- List<AssignmentData> getAssignmentsByDelivery(int)
+- AssignmentData getAssignmentDetails(int)
+- AssignmentData createAssignmentFromResultSet(ResultSet)
+- boolean hasColumn(ResultSet,String)
+- List<DeliveryProductData> getAvailableProducts(int)
+- String createAssignment(Map<String,String>)
+- List<MovementData> getMovements()
+- List<MovementData> getMovementsByUser(int)
+- List<MovementData> getMovementsInternal(Integer)
+- MovementData createMovementFromResultSet(ResultSet)
+- String createMovement(Map<String,String>)
+- String completeAssignment(Map<String,String>)
+- String updateMovementStatus(Map<String,String>)
+- Map<String,Object> getStatistics()
+- Map<String,Integer> getStatsByGroup(String,String)
+}
+
+
+class ClientHandler {
+- Socket socket
+- CommandProcessor processor
++ void run()
+}
+
+
+class AdminWindow {
+- int userId
+- Socket socket
+- ObjectInputStream input
+- ObjectOutputStream output
+- DefaultTableModel userModel
+- void initComponents()
+- void loadUsers()
+- void showUserDialog(UserData)
+- void deleteUser(JTable)
+- void logout()
+- void disconnect()
+- void showError(String)
+}
+
+
+class Command {
+- String type
+- Map<String,String> data
++ String getType()
++ Map<String,String> getData()
++ void addData(String,String)
+}
+
+
+class StorekeeperWindow {
+- int userId
+- Socket socket
+- ObjectInputStream input
+- ObjectOutputStream output
+- DefaultTableModel deliveriesModel
+- DefaultTableModel docsModel
+- DefaultTableModel deliveryProductsModel
+- DefaultTableModel productsModel
+- DefaultTableModel assignmentsModel
+- JTable deliveriesTable
+- JTable assignmentsTable
+- void initComponents()
+- JPanel createDeliveriesPanel()
+- JPanel createProductsPanel()
+- JPanel createAssignmentsPanel()
+- void loadData()
+- void loadDeliveries()
+- void loadProducts()
+- void loadAssignments()
+- void loadDeliveryDetails(int)
+- void createDelivery()
+- void addProductToDelivery(int)
+- void addDocument(int)
+- void createAssignment(int)
+- void viewAssignmentDetails()
+- void addProduct()
+- void deleteProduct(JTable)
+- void logout()
+- void disconnect()
+- void showError(String)
+- void showMessage(String)
+}
+
+
+class AssignmentData {
+- int assignmentId
+- int deliveryId
+- int productId
+- int quantity
+- String fromLocation
+- String toLocation
+- int assignedBy
+- Timestamp assignedDate
+- String status
+- String productName
+- String assignedByName
+- String supplierName
++ int getAssignmentId()
++ void setAssignmentId(int)
++ int getDeliveryId()
++ void setDeliveryId(int)
++ int getProductId()
++ void setProductId(int)
++ int getQuantity()
++ void setQuantity(int)
++ String getFromLocation()
++ void setFromLocation(String)
++ String getToLocation()
++ void setToLocation(String)
++ int getAssignedBy()
++ void setAssignedBy(int)
++ Timestamp getAssignedDate()
++ void setAssignedDate(Timestamp)
++ String getStatus()
++ void setStatus(String)
++ String getProductName()
++ void setProductName(String)
++ String getAssignedByName()
++ void setAssignedByName(String)
++ String getSupplierName()
++ void setSupplierName(String)
+}
+
+
+class EmployeeWindow {
+- int userId
+- Socket socket
+- ObjectInputStream input
+- ObjectOutputStream output
+- DefaultTableModel assignmentsModel
+- void initComponents()
+- void loadAssignments()
+- void filterByStatus(String)
+- void updateAssignmentsTable(List<AssignmentData>,String)
+- void completeAssignment(JTable)
+- void viewAssignmentDetails(JTable)
+- void logout()
+- void disconnect()
+- void showError(String)
+- void showMessage(String)
+}
+
+
+class ServerGUI {
+- JButton startButton
+- JTextArea logArea
+- ServerSocket serverSocket
+- boolean isRunning
+- Connection dbConnection
+- ServerConfig config
+- ExecutorService threadPool
+- JTextField portField
+- void createDefaultConfig()
+- void initComponents()
+- void setupLayout()
+- void loadConfigToForm()
+- void showConfigDialog()
+- void startServer()
+- void stopServer()
+- void log(String)
++ {static} void main(String[])
+}
+
+
+class AuthRequest {
+- String username
+- String password
++ String getUsername()
++ String getPassword()
+}
+
+
+class AuthResponse {
+- boolean success
+- String message
+- String role
+- int userId
++ boolean isSuccess()
++ String getMessage()
++ String getRole()
++ int getUserId()
+}
+
+
+class ClientLogin {
+- JTextField usernameField
+- JPasswordField passwordField
+- {static} String SERVER_HOST
+- {static} int SERVER_PORT
+- void initComponents()
+- void performLogin()
+- void openAdminWindow(int,Socket,ObjectInputStream,ObjectOutputStream)
+- void openStorekeeperWindow(int,Socket,ObjectInputStream,ObjectOutputStream)
+- void openEmployeeWindow(int,Socket,ObjectInputStream,ObjectOutputStream)
+- void showError(String)
++ {static} void main(String[])
+}
+
+
+
+
+Serializable <|.. UserData
+Serializable <|.. SupplierData
+Serializable <|.. ProductData
+Serializable <|.. DeliveryData
+Serializable <|.. DeliveryProductData
+Serializable <|.. DocumentData
+Serializable <|.. MovementData
+Runnable <|.. ClientHandler
+JFrame <|-- AdminWindow
+Serializable <|.. Command
+JFrame <|-- StorekeeperWindow
+Serializable <|.. AssignmentData
+JFrame <|-- EmployeeWindow
+JFrame <|-- ServerGUI
+Serializable <|.. AuthRequest
+Serializable <|.. AuthResponse
+JFrame <|-- ClientLogin
+@enduml

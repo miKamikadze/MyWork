@@ -1,0 +1,19 @@
+@startuml
+actor "Работник склада" as Worker
+participant "EmployeeWindow" as Client
+participant "Сервер приложения" as Server
+database "База данных MySQL" as DB
+
+Worker -> Client : Просмотреть задания
+Client -> Server : Запрос списка заданий
+Server -> DB : Получение заданий
+DB --> Server : Список заданий
+Server --> Client : Отображение заданий
+
+Worker -> Client : Выполнить задание
+Client -> Server : Запрос выполнения задания
+Server -> DB : Обновление статуса задания
+DB --> Server : Подтверждение
+Server --> Client : Задание выполнено
+
+@enduml
